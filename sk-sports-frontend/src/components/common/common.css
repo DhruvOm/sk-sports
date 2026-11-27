@@ -329,3 +329,34 @@
     max-width: 340px;
   }
 }
+
+/* Light theme overrides for shared components */
+:root[data-theme='light'] .page-hero-media::after {
+  background: linear-gradient(180deg, rgba(245, 247, 251, 0.6) 0%, rgba(245, 247, 251, 0.8) 55%, var(--bg) 100%);
+}
+
+:root[data-theme='light'] .page-hero-title {
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.75);
+}
+
+@media (min-width: 900px) {
+  :root[data-theme='light'] .page-hero-media::after {
+    background: linear-gradient(90deg, rgba(245, 247, 251, 0.75) 0%, transparent 40%), linear-gradient(0deg, rgba(245, 247, 251, 0.65), transparent 35%);
+  }
+}
+
+:root[data-theme='light'] .cta-banner {
+  background: linear-gradient(110deg, rgba(232, 88, 12, 0.14), rgba(255, 255, 255, 0.94) 45%, #eef2f8);
+}
+
+:root[data-theme='light'] .stat {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+:root[data-theme='light'] .map-embed iframe {
+  filter: none;
+}
+
+:root[data-theme='light'] .map-card {
+  background: rgba(255, 255, 255, 0.94);
+}

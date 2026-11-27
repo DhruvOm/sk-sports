@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { FaWhatsapp, FaQuoteLeft } from 'react-icons/fa'
-import { FiArrowRight, FiCheck } from 'react-icons/fi'
+import { FiArrowRight, FiCheck, FiMoon, FiSun } from 'react-icons/fi'
 import usePageTitle from '../hooks/usePageTitle'
+import useTheme from '../hooks/useTheme'
 import Photo from '../components/common/Photo'
 import Icon from '../components/common/Icon'
 import BeltIcon from '../components/common/BeltIcon'
@@ -22,6 +23,7 @@ const featured = ['little-dragons', 'teens', 'adults', 'competition'].map((id) =
 
 export default function Home() {
   usePageTitle()
+  const { theme, toggleTheme } = useTheme()
   const today = new Date().getDay()
   const todaySlots = slotsForDay(today)
   const todayName = days.find((d) => d.id === today).name
@@ -37,7 +39,19 @@ export default function Home() {
 
         <div className="container home-hero-inner">
           <div className="home-hero-text">
-            <span className="hero-eyebrow hero-line" style={{ '--i': 0 }}>Taekwondo Academy · {site.city}</span>
+            <div className="hero-top-row">
+              <span className="hero-eyebrow hero-line" style={{ '--i': 0 }}>Taekwondo Academy · {site.city}</span>
+              <button
+                type="button"
+                className="theme-toggle"
+                onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              >
+                {theme === 'dark' ? <FiSun size={15} aria-hidden="true" /> : <FiMoon size={15} aria-hidden="true" />}
+                <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+              </button>
+            </div>
            <h1>
            <span className="hero-line" style={{ '--i': 0 }}>Discipline.</span>
            <span className="hero-line" style={{ '--i': 1 }}>Power.</span>

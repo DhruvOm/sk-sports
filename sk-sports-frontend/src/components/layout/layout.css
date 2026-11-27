@@ -355,3 +355,37 @@
     font-size: clamp(1.05rem, 1.25vw, 1.35rem);
   }
 }
+
+/* Light theme overrides for layout */
+:root[data-theme='light'] .navbar {
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='light'] .navbar-wrap.scrolled .navbar {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+:root[data-theme='light'] .nav-links a:hover,
+:root[data-theme='light'] .nav-links a.active,
+:root[data-theme='light'] .mobile-menu li a.active,
+:root[data-theme='light'] .footer-list a:hover {
+  color: var(--text);
+}
+
+:root[data-theme='light'] .menu-toggle {
+  background: rgba(15, 23, 42, 0.04);
+  color: var(--text);
+}
+
+:root[data-theme='light'] .mobile-menu {
+  background: rgba(245, 247, 251, 0.97);
+}
+
+:root[data-theme='light'] .mobile-bar {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+:root[data-theme='light'] .footer {
+  background: linear-gradient(180deg, #eef2f8, #e3e9f3);
+}
